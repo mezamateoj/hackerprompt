@@ -1,7 +1,16 @@
-import type { PromptSummary } from '@/types';
+import type { PromptBody, PromptSummary } from '@/types';
 
 export function promptUrl(prompt: Pick<PromptSummary, 'id' | 'slug'>): string {
     return `/p/${prompt.id}/${prompt.slug}`;
+}
+
+export async function fetchPromptBody(id: number): Promise<string> {
+    const response = await fetch(`/api/prompts/${id}/body`, { headers: { Accept: 'application/json' } });
+    if (!response.ok) {
+        throw new Error(`Couldn't load prompt ${id}: ${response.status}`);
+    }
+    const { body } = (await response.json()) as PromptBody;
+    return body;
 }
 
 const units: [Intl.RelativeTimeFormatUnit, number][] = [

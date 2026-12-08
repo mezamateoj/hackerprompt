@@ -1,9 +1,19 @@
 import { Check, Copy } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { copyLater } from '@/lib/clipboard';
 
-export default function CopyButton({ text }: { text: string }) {
+interface Props {
+    // The text, or a function that fetches it when clicked.
+    text: string | (() => Promise<string>);
+    // Icon-only for dense rows; labelled for the prompt page.
+    compact?: boolean;
+}
+
+export default function CopyButton({ text, compact = false }: Props) {
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
@@ -13,14 +23,44 @@ export default function CopyButton({ text }: { text: string }) {
     }, [copied]);
 
     async function copy() {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
+        try {
+            if (typeof text === 'string') {
+                await navigator.clipboard.writeText(text);
+            } else {
+                await copyLater(text());
+            }
+            setCopied(true);
+            toast.success('Prompt copied');
+        } catch {
+            toast.error("Couldn't copy the prompt");
+        }
+    }
+
+    const icon = copied ? <Check /> : <Copy />;
+
+    if (!compact) {
+        return (
+            <Button onClick={() => void copy()} size="sm">
+                {icon}
+                {copied ? 'Copied' : 'Copy prompt'}
+            </Button>
+        );
     }
 
     return (
-        <Button onClick={() => void copy()} size="sm" aria-live="polite">
-            {copied ? <Check /> : <Copy />}
-            {copied ? 'Copied' : 'Copy prompt'}
-        </Button>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <Button
+                    onClick={() => void copy()}
+                    size="icon-xs"
+                    variant="ghost"
+                    aria-label="Copy prompt"
+                    className="text-muted-foreground"
+                >
+                    {icon}
+                </Button>
+            </TooltipTrigger>
+            <TooltipContent>Copy prompt</TooltipContent>
+        </Tooltip>
     );
 }

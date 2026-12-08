@@ -1,13 +1,12 @@
 import CopyButton from '@/components/CopyButton';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import AppLayout from '@/layouts/AppLayout';
 import { plural, timeAgo } from '@/lib/prompts';
 import type { PromptDetail } from '@/types';
 
 export default function Show({ prompt }: { prompt: PromptDetail }) {
     return (
-        <AppLayout>
+        <>
             <article className="flex flex-col gap-4">
                 <header className="flex flex-col gap-2">
                     <h1 className="text-xl font-semibold tracking-tight">{prompt.title}</h1>
@@ -55,6 +54,6 @@ export default function Show({ prompt }: { prompt: PromptDetail }) {
                 <h2 className="font-medium">Comments</h2>
                 <p className="text-sm text-muted-foreground">No comments yet.</p>
             </section>
-        </AppLayout>
+        </>
     );
 }

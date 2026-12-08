@@ -1,7 +1,8 @@
 import { Link } from '@inertiajs/react';
 
+import CopyButton from '@/components/CopyButton';
 import { Badge } from '@/components/ui/badge';
-import { plural, promptUrl, timeAgo } from '@/lib/prompts';
+import { fetchPromptBody, plural, promptUrl, timeAgo } from '@/lib/prompts';
 import type { PromptSummary } from '@/types';
 
 interface Props {
@@ -13,11 +14,11 @@ export default function PromptRow({ prompt, rank }: Props) {
     const url = promptUrl(prompt);
 
     return (
-        <li className="flex gap-3 py-3">
+        <li className="group flex gap-3 py-3">
             <span className="w-8 shrink-0 pt-0.5 text-right text-sm text-muted-foreground tabular-nums">{rank}.</span>
             <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                    <Link href={url} className="font-medium hover:underline">
+                    <Link href={url} prefetch className="font-medium hover:underline">
                         {prompt.title}
                     </Link>
                     {prompt.tags.map((tag) => (
@@ -33,6 +34,9 @@ export default function PromptRow({ prompt, rank }: Props) {
                         {plural(prompt.commentCount, 'comment')}
                     </Link>
                 </p>
+            </div>
+            <div className="shrink-0 pt-0.5 opacity-60 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+                <CopyButton compact text={() => fetchPromptBody(prompt.id)} />
             </div>
         </li>
     );
