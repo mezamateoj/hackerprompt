@@ -27,5 +27,6 @@ npm run dev                   # app on http://127.0.0.1:8000 (server + queue + V
 
 ```sh
 go test ./... && go vet ./... && gofmt -l .
+go tool tygo generate          # regenerate TS prop types after changing Go prop structs
 npm run types:check && npm run check
 ```

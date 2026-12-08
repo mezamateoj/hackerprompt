@@ -1,0 +1,12 @@
+# Generates TypeScript for the Go structs we send as Inertia props.
+# Run: go tool tygo generate   (CI fails if the output is out of date)
+type_mappings:
+    time.Time: 'string /* RFC3339 */'
+
+packages:
+    - path: 'app/handlers/prompts'
+      output_path: 'resources/js/types/generated/prompts.ts'
+      indent: '    '
+    - path: 'app/handlers/promptbodies'
+      output_path: 'resources/js/types/generated/promptbodies.ts'
+      indent: '    '
