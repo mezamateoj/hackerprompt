@@ -6,6 +6,7 @@ import (
 	"go.laravel.com/config"
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
+	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
@@ -38,6 +39,14 @@ func Options() laravel.Options {
 			})
 		},
 		Views: resources.Views,
+		Head: head.Config{
+			Defaults: head.Head{
+				Description: "Share prompts, vote on them, and find the best ones.",
+				Canonical:   head.CurrentURL("page"),
+				Type:        "website",
+				SiteName:    "HackerPrompt",
+			},
+		},
 
 		Drivers:    []db.Driver{postgres.Driver},
 		Migrations: migrations.All,
