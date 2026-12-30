@@ -97,11 +97,12 @@ func Show(r *web.Request) *web.Response {
 	})
 }
 
+// Detail is a prompt as its own page shows it. Nil pointers encode as null.
 type Detail struct {
-	Summary
+	Summary       `tstype:",extends"`
 	Body          string  `json:"body"`
-	Description   *string `json:"description"`
-	ExampleOutput *string `json:"exampleOutput"`
+	Description   *string `json:"description" tstype:"string | null,required"`
+	ExampleOutput *string `json:"exampleOutput" tstype:"string | null,required"`
 }
 
 func URL(prompt models.Prompt) string {

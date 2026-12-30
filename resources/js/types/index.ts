@@ -1,26 +1,7 @@
-export interface Tag {
-    name: string;
-    slug: string;
-}
-
-// Matches prompts.Summary in handlers/prompts/prompts.go.
-export interface PromptSummary {
-    id: number;
-    title: string;
-    slug: string;
-    score: number;
-    commentCount: number;
-    createdAt: string;
-    author: { username: string };
-    tags: Tag[];
-}
-
-// Matches prompts.Detail.
-export interface PromptDetail extends PromptSummary {
-    body: string;
-    description: string | null;
-    exampleOutput: string | null;
-}
+// Prop types generated from Go (go tool tygo generate). Don't edit those files;
+// change the Go structs and regenerate.
+export type { Author, Detail as PromptDetail, Summary as PromptSummary, Tag } from './generated/prompts';
+export type { Body as PromptBody } from './generated/promptbodies';
 
 export interface PaginationLink {
     url: string | null;

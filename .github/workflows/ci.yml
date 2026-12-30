@@ -71,6 +71,15 @@ jobs:
             - name: Vet
               run: go vet ./...
 
+            - name: Check generated TypeScript types are up to date
+              run: |
+                  go tool tygo generate
+                  if [ -n "$(git status --porcelain -- resources/js/types/generated)" ]; then
+                    git status --short -- resources/js/types/generated
+                    echo "Generated types are stale: run 'go tool tygo generate' and commit."
+                    exit 1
+                  fi
+
             - name: Test
               run: go test -count=1 ./...
 
