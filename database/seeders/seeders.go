@@ -4,6 +4,7 @@ import (
 	"context"
 
 	laravel "go.laravel.com"
+	"go.laravel.com/model"
 
 	"app/database/factories"
 	"app/models"
@@ -30,10 +31,22 @@ func database(ctx context.Context) error {
 	}
 	users = append(users, tester)
 
+	var tags []models.Tag
+	for _, name := range []string{"Claude", "GPT", "Coding", "Writing", "Agents"} {
+		tag := models.Tag{Name: name}
+		if err := model.Create(ctx, &tag); err != nil {
+			return err
+		}
+		tags = append(tags, tag)
+	}
+
 	for i := range 30 {
 		author := users[i%len(users)]
-		_, err := factories.Prompt.For("user", author).Create(ctx)
+		prompt, err := factories.Prompt.For("user", author).Create(ctx)
 		if err != nil {
+			return err
+		}
+		if err := model.Attach(ctx, &prompt, "tags", tags[i%len(tags)]); err != nil {
 			return err
 		}
 	}
